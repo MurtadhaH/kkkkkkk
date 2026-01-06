@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهانينا يا خولة!</title>
+    <!-- Import Google Fonts for Arabic and English text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Simple script to ensure an authorized flag is present before loading the page.
+         If it isn't, redirect to the login page.  This runs before the body
+         content is displayed.  -->
+    <script>
+      // Immediately redirect to the login page if the user hasn't authenticated
+      // via localStorage.  This small script runs before anything else is
+      // rendered.  The check is intentionally placed in the head so that the
+      // remainder of the page doesn't flash before redirecting.
+      if (!localStorage.getItem('authorized')) {
+        window.location.replace('login.html');
+      }
+    </script>
+</head>
+<body>
+    <!-- Canvas for the confetti library -->
+    <canvas id="confetti-canvas"></canvas>
+    
+    <!-- Hero section with background and celebration message -->
+    <section class="hero">
+        <!-- Background slideshow for rotating images (fireworks, graduation, studying).  Each slide is faded in/out via CSS keyframes defined in style.css. -->
+        <div class="background-slideshow">
+            <div class="slide" style="background-image: url('images/background.png');"></div>
+            <div class="slide" style="background-image: url('images/graduation.jpg');"></div>
+            <div class="slide" style="background-image: url('images/studying.jpg');"></div>
+        </div>
+        <div class="content">
+            <!-- Use a typing effect for the main greeting -->
+            <h1><span class="typing">🎉 ألف مبروك يا خولة 🎉</span></h1>
+            <p class="fade-in">بمناسبة قبولك ببرنامج الماجستير في تخصصك الرائع الإدارة والاقتصاد، وانا جدا فخورون بك.</p>
+            <p class="fade-in delay">أنتِ أعز صديقة لي، وها انا ارسل لك هذه التهاني العابرة للقارات، من العراق إلى المغرب، وأتمنى لك كل التوفيق والنجاح في مسيرتك العلمية القادمة.</p>
+            <button id="celebrate-btn">لنحتفل مرة أخرى!</button>
+        </div>
+    </section>
+
+    <!-- Information section with details about the field -->
+    <section class="info-section reveal">
+        <h2>لماذا أنا فخور بكِ</h2>
+        <p>أنا فخور بكِ لأنكِ لم تصلي صدفةً؛ وصلتِ بكدٍّ وصبرٍ وانضباط، وبنَفْسٍ تعرف ما تريد. وما أجمل أن يكون التفوّق ثمرةَ جدارةٍ لا مجرّد أمنية.</p>
+        <p>بِقَدْرِ الكَدِّ تُكتَسَبُ المَعالي</p>
+      <p>وَمَنْ طَلَبَ العُلا سَهِرَ اللَّيالي</p>
+    </section>
+
+    <!-- Encouragement section to motivate the student on the new journey -->
+    <section class="info-section reveal">
+        <h2>مشواركِ القادم في الماجستير</h2>
+        <p>الماجستير ليس محطة شهادة فقط؛ هو مسار بناء: سؤالٌ بحثيّ يتشكّل، ومنهجٌ يثبت، وقراءةٌ تفتح الأفق، وكتابةٌ تُهذّب الفكرة حتى تصير علمًا يُشار إليه.</p>
+        <p>وأنتِ أهلٌ لهذا كلّه، فالعزائم تأتي حين تتقدّم الهمم.</p>
+       <p>عَلى قَدْرِ أَهْلِ العَزْمِ تَأْتي العَزائِمُ</p>
+       <p>وَتَأْتي عَلى قَدْرِ الكِرامِ المَكارِمُ</p>
+        <p>وأرجو أن يبقى سقف طموحكِ عاليًا: لا تكتفين بالحدّ الأدنى، بل تُنجزين عملًا تفخرين به سنوات طويلة.</p>
+
+	<p>إِذا غامَرْتَ في شَرَفٍ مَرومٍ</p>
+	<p>فَلا تَقنَعْ بِما دونَ النُّجومِ </p>
+
+    </section>
+
+    <!-- Footer with friendship note and flag emojis -->
+    <footer>
+        <p>مع تحيات صديقك مرتضى من العراق، وبكل حب للمقرب</p>
+    </footer>
+    
+    <!-- Confetti library loaded from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول</title>
+    <!-- Google fonts for consistency -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base page styles */
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #1b2357, #0d0d1a);
+            color: #fff;
+            min-height: 100vh;
+        }
+        .login-container {
+            backdrop-filter: blur(6px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            margin: 10vh auto;
+            padding: 2rem;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #d0d6e0;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            outline: none;
+        }
+        input[type="password"]::placeholder {
+            color: #bbb;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff5e7e, #ffa62d);
+            color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            font-weight: 700;
+        }
+        button:hover {
+            transform: scale(1.03);
+        }
+        button:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+        .error {
+            display: none;
+            color: #ff8a80;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* ------------------------------------------------------------------
+           Shake animation for wrong password.  When an incorrect code is
+           entered, the login container briefly shudders to draw the
+           visitor's attention.  The animation is triggered via a
+           JavaScript class toggle on the form container.  We separate the
+           keyframes definition from the class so that other elements can
+           reuse the effect if needed. */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            15% { transform: translateX(-10px); }
+            30% { transform: translateX(10px); }
+            45% { transform: translateX(-10px); }
+            60% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            90% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+        .login-container.shake {
+            animation: shake 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>مرحباً!</h1>
+        <p>أدخل كلمة السر للمتابعة</p>
+        <form id="login-form">
+            <input type="password" id="password" placeholder="كلمة السر" required />
+            <button type="submit">دخول</button>
+            <div id="error" class="error">كلمة السر غير صحيحة، حاول مرة أخرى.</div>
+        </form>
+    </div>
+
+    <!-- Login script to perform hashing and comparison -->
+    <script src="login.js"></script>
+</body>
+</html>

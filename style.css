@@ -1,0 +1,245 @@
+/* Base styles */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+    /* Use dark background behind the canvas for contrast */
+    background-color: #0d0d1a;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* Confetti canvas spans full page */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Hero section */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Darken background slightly so text remains legible */
+    filter: brightness(0.5);
+    z-index: -1;
+}
+
+.content {
+    max-width: 900px;
+    z-index: 3;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.7;
+}
+
+/* Celebrate button styling */
+#celebrate-btn {
+    padding: 0.75rem 2rem;
+    font-size: 1.25rem;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff5e7e, #ffa62d);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    font-weight: 700;
+}
+
+#celebrate-btn:hover {
+    transform: scale(1.05);
+}
+
+#celebrate-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+footer {
+    position: relative;
+    z-index: 3;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.4rem;
+    }
+    p {
+        font-size: 1.1rem;
+    }
+    #celebrate-btn {
+        font-size: 1.1rem;
+        padding: 0.6rem 1.5rem;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   Additional animations and styles for the professional version
+   ------------------------------------------------------------------------- */
+
+/* Typing animation for the hero greeting */
+.typing {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 0.15em solid #ffffff;
+    /* The typing animation uses steps equal to the length of the
+       content (approximate). Adjust the duration to change speed. */
+    animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+    font-weight: 700;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink-caret {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: #ffffff;
+    }
+}
+
+/* Fade-in animation for paragraphs within hero */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+.fade-in.delay {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reveal sections on scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* -------------------------------------------------------------------------
+   Slideshow to cycle through multiple background images in the hero section.
+   Each slide spans the full hero height and fades in/out at different
+   intervals.  The filter darkens the images to ensure the text remains
+   legible.  You can adjust the animation duration and delays to control
+   the speed of the rotation.
+   ------------------------------------------------------------------------- */
+.background-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Position behind the content and confetti but above the base page so it is visible */
+    z-index: 0;
+    overflow: hidden;
+}
+.background-slideshow .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    filter: brightness(0.5);
+    animation: slideShow 18s infinite;
+}
+.background-slideshow .slide:nth-child(1) {
+    animation-delay: 0s;
+}
+.background-slideshow .slide:nth-child(2) {
+    animation-delay: 6s;
+}
+.background-slideshow .slide:nth-child(3) {
+    animation-delay: 12s;
+}
+@keyframes slideShow {
+    0% {
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    33% {
+        opacity: 1;
+    }
+    41% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Info section styling */
+.info-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+}
+.info-section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    color: #ffc857;
+}
+.info-section p {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    color: #e0e6f3;
+}
